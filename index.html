@@ -1,706 +1,102 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terapat M. — HR Generalist</title>
-<meta name="description" content="Terapat Meenkumjorndach — HR Generalist with 8+ years in hospitality and operations management. People operations, onboarding, benefits administration and employee relations.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Daily Budget</title>
+<meta name="claude:search" content="Daily Budget is a Thai-language personal budget web app for phones. It shows how much you can still spend today, records expenses, and has a history, calendar and category summary. Deep green, minimal design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #111110;
-    --white: #FAFAF8;
-    --gray-light: #F1EFE8;
-    --gray-mid: #B4B2A9;
-    --gray-dark: #5F5E5A;
-    --accent: #185FA5;
-    --accent-light: #E6F1FB;
-    --radius: 2px;
-  }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--white);
-    color: var(--black);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.25rem 3rem;
-    background: rgba(250,250,248,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--gray-light);
-  }
-
-  .nav-logo {
-    font-family: 'DM Serif Display', serif;
-    font-size: 18px;
-    letter-spacing: 0.02em;
-    color: var(--black);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--gray-dark);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--black); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 6rem 3rem 4rem;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .hero-inner { max-width: 680px; }
-
-  .hero-tag {
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gray-dark);
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .hero-tag::before {
-    content: '';
-    display: inline-block;
-    width: 28px;
-    height: 1px;
-    background: var(--gray-mid);
-    flex-shrink: 0;
-  }
-
-  .hero h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    line-height: 1.05;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gray-dark);
-  }
-
-  .hero-desc {
-    font-size: 17px;
-    color: var(--gray-dark);
-    max-width: 500px;
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-  }
-
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--black);
-    border-bottom: 1.5px solid var(--black);
-    padding-bottom: 2px;
-    transition: opacity 0.2s;
-  }
-
-  .hero-cta:hover { opacity: 0.5; }
-  .hero-cta svg { width: 14px; height: 14px; }
-
-  /* SECTION COMMON */
-  section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 5rem 3rem;
-  }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-    margin-bottom: 3rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--gray-light);
-    max-width: 200px;
-  }
-
-  hr {
-    border: none;
-    border-top: 1px solid var(--gray-light);
-    margin: 0 3rem;
-  }
-
-  /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .about-grid h2,
-  .contact-grid h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-
-  .about-right p {
-    font-size: 15px;
-    color: var(--gray-dark);
-    margin-bottom: 1rem;
-    font-weight: 300;
-    line-height: 1.8;
-  }
-
-  .skills-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 2rem;
-  }
-
-  .skill-tag {
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--gray-dark);
-    border: 1px solid var(--gray-mid);
-    padding: 6px 14px;
-    border-radius: 100px;
-  }
-
-  /* EXPERIENCE */
-  .exp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 2rem;
-    padding: 2rem 0;
-    border-top: 1px solid var(--gray-light);
-  }
-
-  .exp-item:first-of-type { border-top: none; padding-top: 0; }
-
-  .exp-date {
-    font-size: 13px;
-    color: var(--gray-dark);
-    font-weight: 400;
-    letter-spacing: 0.02em;
-    padding-top: 0.35rem;
-  }
-
-  .exp-current .exp-date { color: var(--accent); font-weight: 500; }
-
-  .exp-body h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
-
-  .exp-org {
-    font-size: 14px;
-    color: var(--gray-dark);
-    font-weight: 300;
-    margin-bottom: 1rem;
-  }
-
-  .exp-body ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .exp-body li {
-    font-size: 15px;
-    color: var(--gray-dark);
-    font-weight: 300;
-    line-height: 1.7;
-    padding-left: 1.25rem;
-    position: relative;
-    max-width: 640px;
-  }
-
-  .exp-body li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.85em;
-    width: 8px;
-    height: 1px;
-    background: var(--gray-mid);
-  }
-
-  .exp-sub {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-    margin: 3.5rem 0 2rem;
-  }
-
-  .exp-compact h3 { font-size: 1.15rem; }
-  .exp-compact .exp-org { margin-bottom: 0.5rem; }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-  }
-
-  .skills-grid h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.35rem;
-    font-weight: 400;
-    margin-bottom: 1rem;
-  }
-
-  .skills-grid ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .skills-grid li {
-    font-size: 15px;
-    color: var(--gray-dark);
-    font-weight: 300;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid var(--gray-light);
-  }
-
-  /* EDUCATION */
-  .edu-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
-
-  .edu-grid h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.5rem;
-    font-weight: 400;
-    line-height: 1.25;
-  }
-
-  .edu-grid p {
-    font-size: 15px;
-    color: var(--gray-dark);
-    font-weight: 300;
-    line-height: 1.8;
-  }
-
-  .edu-grid .meta {
-    font-size: 13px;
-    color: var(--gray-mid);
-    margin-bottom: 0.75rem;
-  }
-
-  /* CONTACT */
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .contact-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .contact-list li {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .contact-list .label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gray-mid);
-  }
-
-  .contact-list .value {
-    font-size: 15px;
-    color: var(--black);
-    text-decoration: none;
-    font-weight: 300;
-  }
-
-  .contact-list a.value {
-    align-self: flex-start;
-    border-bottom: 1px solid var(--gray-light);
-    transition: border-color 0.2s;
-  }
-
-  .contact-list a.value:hover { border-color: var(--black); }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--gray-light);
-    padding: 2rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1100px;
-    margin: 0 auto;
-    font-size: 12px;
-    color: var(--gray-mid);
-  }
-
-  /* ANIMATION */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-inner > * { animation: fadeUp 0.8s ease both; }
-  .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-inner > *:nth-child(2) { animation-delay: 0.25s; }
-  .hero-inner > *:nth-child(3) { animation-delay: 0.4s; }
-  .hero-inner > *:nth-child(4) { animation-delay: 0.55s; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero-inner > * { animation: none; }
-  }
-
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { gap: 1.25rem; }
-    section { padding: 3.5rem 1.5rem; }
-    hr { margin: 0 1.5rem; }
-    .hero { padding: 5rem 1.5rem 3rem; }
-    .about-grid, .contact-grid, .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-    .exp-date { padding-top: 0; }
-    .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
-    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
-
-  @media (max-width: 480px) {
-    .nav-links { display: none; }
-  }
-</style>
-</head>
-<body>
-
-<nav>
-  <a href="#" class="nav-logo">TP.</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <p class="hero-tag">HR Generalist — People Operations</p>
-    <h1>Terapat<br><em>Meenkumjorndach</em></h1>
-    <p class="hero-desc">HR Generalist at Wycombe Abbey Bangkok, built on 8+ years of hospitality and team leadership. I keep people operations organised, accurate and human.</p>
-    <a href="#experience" class="hero-cta">
-      View Experience
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M3 8h10M9 4l4 4-4 4"/>
-      </svg>
-    </a>
-  </div>
-</div>
-
-<hr>
-
-<!-- ABOUT -->
-<section id="about">
-  <p class="section-label">About</p>
-  <div class="about-grid">
-    <div>
-      <h2>From hotel floor<br>to people operations.</h2>
-    </div>
-    <div class="about-right">
-      <p>I’m an HR Generalist at Wycombe Abbey Bangkok, an international school, where I support daily HR operations for Thai and international employees. That covers employment documentation, onboarding, benefits administration and policy communication.</p>
-      <p>Before HR, I spent 8+ years in hospitality, customer service and operations, leading Front Office, Housekeeping and F&amp;B teams as a Duty Manager across international hotel brands. It taught me employee relations, clear communication, coordination and calm problem-solving under pressure.</p>
-
-      <div class="skills-row">
-        <span class="skill-tag">HR Operations</span>
-        <span class="skill-tag">Onboarding</span>
-        <span class="skill-tag">Benefits Administration</span>
-        <span class="skill-tag">Employee Relations</span>
-        <span class="skill-tag">Team Leadership</span>
-        <span class="skill-tag">Thai &amp; International Teams</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <p class="section-label">Experience</p>
-
-  <div class="exp-item exp-current">
-    <div class="exp-date">August 2026 – Present</div>
-    <div class="exp-body">
-      <h3>HR Generalist</h3>
-      <p class="exp-org">Wycombe Abbey Bangkok (International School) · Bangkok, Thailand</p>
-      <ul>
-        <li>Support daily HR operations and employee administration in an international school environment.</li>
-        <li>Prepare and coordinate employment contracts, employee documentation and HR records.</li>
-        <li>Support onboarding and HR induction for new joiners.</li>
-        <li>Coordinate benefits administration, including group health insurance and provident fund information.</li>
-        <li>Communicate HR policies and procedures to Thai and international employees.</li>
-        <li>Support payroll-related coordination, benefits inquiries and administrative processes.</li>
-        <li>Coordinate with internal departments and external providers, including hospitals and insurance companies.</li>
-        <li>Support HR compliance documentation and administrative follow-ups.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-date">2024 – 2025</div>
-    <div class="exp-body">
-      <h3>Duty Manager</h3>
-      <p class="exp-org">Nysa Hotel Bangkok (Kingston Hotels Group)</p>
-      <ul>
-        <li>Oversaw hotel operations during off-peak hours, leading Front Office, Housekeeping and F&amp;B teams to maintain consistent service standards.</li>
-        <li>Coordinated across departments to resolve operational issues and handled guest complaints to protect satisfaction and repeat business.</li>
-        <li>Conducted regular inspections of guest rooms and public areas to uphold cleanliness and upkeep standards.</li>
-        <li>Managed check-in/check-out, payments and data entry with accuracy.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-date">2022 – 2024</div>
-    <div class="exp-body">
-      <h3>Senior Guest Service Supervisor <span style="color:var(--gray-dark)">(Acting Duty Manager)</span></h3>
-      <p class="exp-org">The Ascott Limited – lyf Sukhumvit 8 Bangkok</p>
-      <ul>
-        <li>Acted as Duty Manager, owning shift operations, financial reconciliation and payment processing.</li>
-        <li>Coached and trained new team members and led daily pre-shift briefings on occupancy, arrivals, events and guest requirements.</li>
-        <li>Managed incident, accident, and property loss or damage reports; maintained full command of the hotel’s Emergency Action Plan.</li>
-        <li>Managed reservations across Wholesale, OTA and Corporate channels, including commission and payment-term tracking.</li>
-        <li>Controlled room inventory to prevent overbooking and reconciled pending balances and master accounts to prevent bad debt.</li>
-        <li>Compiled and analysed guest feedback to support service improvements; ranked #1 most-recommended staff member on TripAdvisor.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-date">2021 – 2022</div>
-    <div class="exp-body">
-      <h3>Guest Experience Specialist <span style="color:var(--gray-dark)">(Pre-Opening)</span></h3>
-      <p class="exp-org">Amari Watergate Bangkok (ONYX Hospitality Group)</p>
-      <ul>
-        <li>Joined the pre-opening team and delivered efficient check-in and check-out experiences.</li>
-        <li>Ranked #1 in upselling by promoting the hotel restaurant and driving reservations.</li>
-        <li>Managed payment processing, immigration reporting, cash float and security deposit refunds during night-shift operations.</li>
-        <li>Prepared rooms for group reservations, coordinating with reservations and finance teams.</li>
-      </ul>
-    </div>
-  </div>
-
-  <p class="exp-sub">Earlier experience</p>
-
-  <div class="exp-item exp-compact">
-    <div class="exp-date">2020 – 2021</div>
-    <div class="exp-body">
-      <h3>Property &amp; Resident Services <span style="color:var(--gray-dark)">(Guest Relations / Acting Building Manager)</span></h3>
-      <p class="exp-org">D’Well Grand Asset (ARNA Ekkamai, AIRES Rama 9) / Origin Property (Park Origin Phrom Phong)</p>
-      <ul>
-        <li>Built resident relationships through personalised service and managed resident communications via LINE Official Account.</li>
-        <li>Inspected common areas and pre-sale units, coordinating with contractors on defect remediation; supported sales outreach and juristic person functions.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-item exp-compact">
-    <div class="exp-date">2020</div>
-    <div class="exp-body">
-      <h3>Admin / Data Entry <span style="color:var(--gray-dark)">(Onboarding Staff) – Telephone Operator</span></h3>
-      <p class="exp-org">Foodpanda</p>
-      <ul>
-        <li>Coordinated restaurant partner onboarding, conducted telesales and contract negotiations, and resolved customer complaints.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="exp-item exp-compact">
-    <div class="exp-date">2018 – 2020</div>
-    <div class="exp-body">
-      <h3>Customer Service Agent <span style="color:var(--gray-dark)">(KX-Special)</span></h3>
-      <p class="exp-org">Thai Airways – Suvarnabhumi Airport</p>
-      <ul>
-        <li>Assisted VIP, VVIP and special-needs passengers and coordinated with immigration on missed-flight and DEPU/DEPA/INAD cases as part of a cross-functional team.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- SKILLS -->
-<section id="skills">
-  <p class="section-label">Skills</p>
-  <div class="skills-grid">
-    <div>
-      <h3>Human Resources</h3>
-      <ul>
-        <li>HR Operations</li>
-        <li>Employee Documentation</li>
-        <li>Onboarding Coordination</li>
-        <li>Benefits Administration</li>
-        <li>HR Communication</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Management</h3>
-      <ul>
-        <li>Team Leadership</li>
-        <li>Staff Training</li>
-        <li>Cross-functional Coordination</li>
-        <li>Conflict Resolution</li>
-        <li>Problem Solving</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Technical</h3>
-      <ul>
-        <li>Microsoft Office (Excel, Word, PowerPoint)</li>
-        <li>Google Workspace</li>
-        <li>Canva, Photoshop, Sony Vegas Pro</li>
-        <li>Opera PMS</li>
-        <li>RMS (Ascott)</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- EDUCATION -->
-<section id="education">
-  <p class="section-label">Education &amp; Activities</p>
-  <div class="edu-grid">
-    <div>
-      <h3>Bachelor’s Degree, Airline Business Management</h3>
-      <p class="meta">2015 – 2018</p>
-      <p>Suan Dusit University, Hua Hin Campus.<br>Internship: Procurement Department, Head Office – Thai Airways.</p>
-    </div>
-    <div>
-      <h3>Activities</h3>
-      <p class="meta">Leadership &amp; performance</p>
-      <p>Leader, Music Club at Suan Dusit University. Musician (vocalist, guitarist), performing at BuildBar, Ra Ruen Chuen Bar and Tamarind Market in Hua Hin, and invited to perform at Miss Grand Phichit.</p>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- CONTACT -->
-<section id="contact">
-  <p class="section-label">Contact</p>
-  <div class="contact-grid">
-    <div>
-      <h2>Let’s talk<br>people &amp; operations.</h2>
-    </div>
-    <div>
-      <ul class="contact-list">
-        <li>
-          <span class="label">Email</span>
-          <a href="mailto:terapat.mkjd@gmail.com" class="value">terapat.mkjd@gmail.com</a>
-        </li>
-        <li>
-          <span class="label">Phone</span>
-          <a href="tel:+66946349593" class="value">+66 94 634 9593</a>
-        </li>
-        <li>
-          <span class="label">Location</span>
-          <span class="value">Samut Prakan, Thailand</span>
-        </li>
-        <li>
-          <span class="label">Links</span>
-          <a href="https://linktr.ee/Vol_tm" target="_blank" rel="noopener" class="value">linktr.ee/Vol_tm</a>
-        </li>
-        <li>
-          <span class="label">Current role</span>
-          <span class="value">HR Generalist, Wycombe Abbey Bangkok</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 Terapat Meenkumjorndach</span>
-  <span>HR Generalist — Thailand</span>
-</footer>
-
-</body>
-</html>
+:root{--bg:#f7f8f5;--fg:#202421;--mute:#66706a;--line:#dfe4de;--g:#1f5c43;--on:#fff;--w:#a86b12;--r:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a17;--fg:#e9eee9;--mute:#9aa69e;--line:#303a34;--g:#7fc8a3;--on:#10251b;--w:#e0ab55;--r:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141a17;--fg:#e9eee9;--mute:#9aa69e;--line:#303a34;--g:#7fc8a3;--on:#10251b;--w:#e0ab55;--r:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Noto Sans Thai",sans-serif}
+main{max-width:460px;margin:auto;padding:24px 20px 110px}
+h2{font-size:20px;margin:8px 0}.m{color:var(--mute);font-size:14px}
+.big{font-size:clamp(44px,15vw,66px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+input,select,textarea,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+input,select,textarea{width:100%}label{display:block;margin:10px 0}
+button{cursor:pointer}.p{background:var(--g);color:var(--on);border:0;font-weight:600;width:100%;padding:14px;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;padding:10px 2px;font-size:14px}nav .on{color:var(--g);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal button{padding:8px 0}
+</style></head><body><main id="app"></main><nav id="nav"></nav>
+<script>
+const KEY='daily-budget',DAY=864e5,CATS=['อาหาร','เดินทาง','ช้อปปิ้ง','ของใช้','ความบันเทิง','สุขภาพ','บิล','อื่น ๆ'],WAL=['เงินสด','บัญชีธนาคาร','บัตรเครดิต','อื่น ๆ'];
+const blank=()=>({v:1,income:0,save:0,pct:false,sink:0,start:1,mode:'roll',fixed:[],extra:[],tx:[]});
+let S=blank(),stored=true,tab='home',edit=null,sel=null,month=0,q='',note='',armed=null,draft={},trail=[];
+try{draft=JSON.parse(localStorage.getItem(KEY+'-draft'))||{}}catch(e){}
+const form=()=>tab==='add'?'add'+(edit||''):tab,keep=()=>{try{localStorage.setItem(KEY+'-draft',JSON.stringify(draft))}catch(e){}},drop=(...ids)=>{ids.forEach(k=>delete draft[form()]?.[k]);keep()};
+try{const t=localStorage.getItem(KEY);if(t)S=valid(JSON.parse(t))}catch(e){stored=false;note='อ่านข้อมูลเดิมไม่ได้ จึงยังไม่บันทึกทับ'}
+const $=id=>document.getElementById(id),ms=d=>Date.parse(d+'T00:00:00Z'),iso=t=>new Date(t).toISOString().slice(0,10),now=()=>iso(Date.now()+7*36e5);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),th=d=>d.split('-').reverse().join('/');
+const baht=n=>(n<0?'-':'')+'฿'+(Math.abs(n)/100).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sat=t=>{const n=Math.round(Number(String(t).replace(/,/g,''))*100);return Number.isSafeInteger(n)&&n>=0?n:null};
+function valid(d){const n=x=>Number.isSafeInteger(x)&&x>=0,date=x=>/^\d{4}-\d\d-\d\d$/.test(x);
+ if(!d||d.v!==1||![d.income,d.save,d.sink].every(n)||!(d.start>=1&&d.start<=31)||![d.fixed,d.extra,d.tx].every(Array.isArray)
+ ||!d.tx.every(x=>n(x.a)&&date(x.d)&&n(x.id))||!d.extra.every(x=>n(x.a)&&date(x.d))||!d.fixed.every(f=>n(f.a)&&f.paid&&Object.values(f.paid).every(n)))throw Error('bad');return d}
+function persist(){if(!stored)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){note='บันทึกลงเครื่องไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า'}}
+function cycle(d){const[y,m]=d.split('-').map(Number),at=i=>Date.UTC(y,i,Math.min(S.start,new Date(Date.UTC(y,i+1,0)).getUTCDate()));
+ const i=ms(d)>=at(m-1)?m-1:m-2;return{s:iso(at(i)),e:iso(at(i+1)-DAY)}}
+function calc(day){const c=cycle(day),fixed=S.fixed.reduce((s,f)=>s+(f.paid[c.s]??f.a),0);let before=0,saved=0;
+ for(let t=ms(c.s);;t+=DAY){const d=iso(t),inc=S.income+S.extra.filter(x=>x.d>=c.s&&x.d<=d).reduce((s,x)=>s+x.a,0);
+  const sv=S.pct?Math.round(inc*S.save/10000):S.save,avail=inc-sv-fixed-S.sink,spent=S.tx.filter(x=>x.d===d).reduce((s,x)=>s+x.a,0);
+  const budget=Math.floor(Math.max(0,avail-before-saved)/((ms(c.e)-t)/DAY+1));
+  if(d===day)return{c,inc,sv,fixed,budget,spent,left:avail-before-spent-saved,saved};
+  before+=spent;if(S.mode==='save')saved+=Math.max(0,budget-spent)}}
+const opts=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+const field=(id,l,v,type='text')=>`<label>${l}<input id="${id}" type="${type}" ${type==='text'?'inputmode="decimal"':''} value="${esc(v)}"></label>`;
+const list=a=>a.length?a.map(x=>`<div class="row"><div>${esc(x.c)}<div class="m">${th(x.d)} ${esc(x.w)} ${esc(x.n)}</div></div><div>${baht(x.a)}<br><button data-a="edit" data-i="${x.id}">แก้ไข</button> <button data-a="del" data-i="${x.id}">${armed===x.id?'ยืนยันลบ':'ลบ'}</button></div></div>`).join(''):'<p class="m">ยังไม่มีรายการ</p>';
+const sorted=()=>[...S.tx].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+function view(){const T=now();
+ if(tab==='home'){if(!S.income&&!S.extra.length)return`<h2>เริ่มจากตั้งเงินเดือน</h2><p class="m">แล้วจะรู้ว่าวันนี้ใช้ได้เท่าไหร่</p><button class="p" data-a="tab" data-i="set">ตั้งงบ</button>`;
+  const r=calc(T),safe=Math.max(0,r.budget-r.spent),over=Math.max(0,r.spent-r.budget),p=r.budget?r.spent/r.budget:r.spent?2:0,col=`var(--${p>1?'r':p>.7?'w':'g'})`;
+  return`<div class="m">วันนี้คุณใช้เงินได้อีก</div><div class="big" style="color:${col}">${baht(safe)}</div><div class="bar"><i style="width:${Math.min(p,1)*100}%;background:${col}"></i></div>
+  ${over?`<p style="color:${col}">วันนี้คุณใช้เกินงบไป ${baht(over)}</p>`:''}${r.left<0?`<p style="color:var(--r)">งบรอบนี้ติดลบ ${baht(-r.left)}</p>`:''}
+  <button class="p" data-a="add">+ เพิ่มรายจ่าย</button><p class="m">ใช้ไป ${baht(r.spent)} จากงบ ${baht(r.budget)}<br>เหลือในรอบนี้ ${baht(r.left)}${r.saved?`<br>โอนเข้าออมแล้ว ${baht(r.saved)}`:''}</p><h2>ล่าสุด</h2>${list(sorted().slice(0,3))}`}
+ if(tab==='add'){const x=S.tx.find(x=>x.id===edit)||{a:0,d:T,c:CATS[0],w:WAL[0],n:''};
+  return`<h2>${edit?'แก้ไขรายจ่าย':'เพิ่มรายจ่าย'}</h2><input id="a" class="big" inputmode="decimal" placeholder="0" aria-label="จำนวนเงิน" value="${x.a?x.a/100:''}">
+  <label>หมวดหมู่<select id="c">${opts(CATS,x.c)}</select></label><label>จ่ายด้วย<select id="w">${opts(WAL,x.w)}</select></label>${field('d','วันที่',x.d,'date')}<label>หมายเหตุ<input id="n" value="${esc(x.n)}"></label>
+  <button class="p" data-a="savetx">บันทึก</button><p class="m">จ่ายบิลบัตรเครดิตไม่ต้องบันทึกซ้ำ เพราะหักไปแล้วตอนรูด</p>`}
+ if(tab==='hist')return`<h2>ประวัติ</h2><input id="q" placeholder="ค้นหา หมวดหมู่ กระเป๋า หมายเหตุ วันที่" value="${esc(q)}"><div id="res">${found()}</div>`;
+ if(tab==='cal'){const[y,m]=T.split('-').map(Number),first=new Date(Date.UTC(y,m-1+month,1)),f=iso(+first),len=new Date(Date.UTC(y,m+month,0)).getUTCDate(),pre=f.slice(0,7),cats={};
+  let cells='<span></span>'.repeat(first.getUTCDay());
+  for(let i=1;i<=len;i++){const d=pre+'-'+String(i).padStart(2,'0'),has=d<=T&&S.tx.some(x=>x.d===d),r=has&&calc(d);cells+=`<button data-a="day" data-i="${d}" style="${has?`background:var(--${r.spent>r.budget?'r':'g'});color:var(--on)`:''}">${i}</button>`}
+  S.tx.filter(x=>x.d.startsWith(pre)).forEach(x=>cats[x.c]=(cats[x.c]||0)+x.a);const top=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  let info='';if(sel){const r=calc(sel);info=`<p>${th(sel)}: งบ ${baht(r.budget)}, ใช้ ${baht(r.spent)}, ${r.spent>r.budget?'เกิน':'เหลือ'} ${baht(Math.abs(r.budget-r.spent))}</p>${list(S.tx.filter(x=>x.d===sel))}`}
+  return`<div class="row"><button data-a="mon" data-i="-1" aria-label="เดือนก่อน">‹</button><b>${pre.slice(5)}/${y&&pre.slice(0,4)}</b><button data-a="mon" data-i="1" aria-label="เดือนถัดไป">›</button></div>
+  <div class="cal">${['อา','จ','อ','พ','พฤ','ศ','ส'].map(d=>`<span class="m">${d}</span>`).join('')}${cells}</div>${info}<h2>ตามหมวดหมู่</h2>${top.length?top.map(([c,v])=>`<div class="row"><span>${esc(c)}</span><span>${baht(v)}</span></div><div class="bar"><i style="width:${v/top[0][1]*100}%;background:var(--g)"></i></div>`).join(''):'<p class="m">เดือนนี้ยังไม่มีข้อมูล</p>'}`}
+ const c=cycle(T);
+ return`<h2>ตั้งงบ (บาท)</h2>${field('income','เงินเดือนสุทธิ',S.income/100||'')}${field('save','เงินออม',S.save/100||'')}<label><select id="pct"><option value="">เป็นจำนวนบาท</option><option value="1" ${S.pct?'selected':''}>เป็นเปอร์เซ็นต์</option></select></label>
+ ${field('sink','กันเข้ากระปุกต่อเดือน',S.sink/100||'')}${field('start','วันเริ่มรอบ (1–31)',S.start)}<label>เงินที่เหลือแต่ละวัน<select id="mode"><option value="roll">ทบไปวันถัดไป</option><option value="save" ${S.mode==='save'?'selected':''}>โอนเข้าออม</option></select></label><button class="p" data-a="savecfg">บันทึกงบ</button>
+ <h2>รายจ่ายประจำ</h2>${S.fixed.map((f,i)=>`<div class="row"><div>${esc(f.n)}<div class="m">${baht(f.paid[c.s]??f.a)} ${c.s in f.paid?'จ่ายแล้ว':'กันไว้'}</div></div><div><button data-a="paid" data-i="${i}">บันทึกจ่าย</button> <button data-a="delfix" data-i="${i}">${armed==='f'+i?'ยืนยันลบ':'ลบ'}</button></div></div>`).join('')}
+ <label>ชื่อรายการ<input id="fn"></label>${field('fa','จำนวนเงิน','')}<label>ยอดจ่ายจริง (ใช้กับปุ่มบันทึกจ่าย เว้นว่างถ้าเท่ายอดที่ตั้ง)<input id="fp" inputmode="decimal"></label><button data-a="addfix">เพิ่มรายจ่ายประจำ</button>
+ <h2>รายรับพิเศษ</h2>${S.extra.map((x,i)=>`<div class="row"><span>${th(x.d)} ${baht(x.a)}</span><button data-a="delinc" data-i="${i}">${armed==='i'+i?'ยืนยันลบ':'ลบ'}</button></div>`).join('')}${field('ea','จำนวนเงิน','')}<button data-a="addinc">เพิ่มรายรับวันนี้</button>
+ <h2>สำรองข้อมูล</h2><textarea id="io" rows="4" aria-label="ข้อมูลสำรอง" placeholder="วางข้อมูลสำรองที่นี่เพื่อนำเข้า"></textarea><button data-a="exp">ส่งออก JSON</button> <button data-a="imp">${armed==='imp'?'ยืนยันเขียนทับ':'นำเข้า'}</button>`}
+function found(){return list(sorted().filter(x=>[x.c,x.w,x.n,th(x.d)].join(' ').toLowerCase().includes(q.toLowerCase())))}
+function render(){$('app').innerHTML=(tab==='home'&&!trail.length?'':'<button data-a="back">‹ ย้อนกลับ</button>')+(note?`<p style="color:var(--r)">${note}</p>`:'')+view();
+ Object.entries(draft[form()]||{}).forEach(([k,v])=>{if($(k))$(k).value=v});
+ $('nav').innerHTML=[['home','หน้าแรก'],['hist','ประวัติ'],['cal','ปฏิทิน'],['set','ตั้งค่า']].map(([k,l])=>`<button data-a="tab" data-i="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
+document.addEventListener('input',e=>{const{id,value}=e.target;if(id==='q'){q=value;$('res').innerHTML=found()}else if(id){(draft[form()]??={})[id]=value;keep()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,i}=b.dataset,v=id=>$(id).value.trim();
+ const bad=m=>{note=m;const p=document.createElement('p');p.style.color='var(--r)';p.textContent=m;b.after(p);note=''};
+ const twice=k=>{if(armed===k){armed=null;return true}armed=k;const y=scrollY;if(k==='imp')b.textContent='ยืนยันเขียนทับ';else{render();scrollTo(0,y)}return false};
+ if(['tab','add','edit'].includes(a)&&!(a==='tab'&&i===tab))trail.push([tab,edit]);
+ if(a==='back'){[tab,edit]=trail.pop()||['home',null];armed=null}
+ else if(a==='tab'){tab=i;edit=null;armed=null;q=''}
+ else if(a==='add'){tab='add';edit=null}
+ else if(a==='edit'){tab='add';edit=+i}
+ else if(a==='del'){if(!twice(+i))return;S.tx=S.tx.filter(x=>x.id!==+i);delete draft['add'+i];keep()}
+ else if(a==='savetx'){const n=sat(v('a'));if(!n||!v('d'))return bad('ใส่จำนวนเงินมากกว่า 0 และวันที่');const x={id:edit||Date.now(),a:n,d:v('d'),c:v('c'),w:v('w'),n:v('n')};S.tx=S.tx.filter(t=>t.id!==x.id).concat(x);drop('a','c','w','d','n');trail.push(['add',edit]);tab='home';edit=null}
+ else if(a==='savecfg'){const inc=sat(v('income')),sv=sat(v('save')),sk=sat(v('sink')),st=+v('start'),pct=!!v('pct');if([inc,sv,sk].includes(null)||!Number.isInteger(st)||st<1||st>31||(pct&&sv>10000))return bad('ตรวจสอบตัวเลขอีกครั้ง');
+  if(st!==S.start)S.fixed.forEach(f=>f.paid={});Object.assign(S,{income:inc,save:sv,pct,sink:sk,start:st,mode:v('mode')});drop('income','save','pct','sink','start','mode');trail.push(['set',null]);tab='home'}
+ else if(a==='addfix'){const n=sat(v('fa'));if(!n||!v('fn'))return bad('ใส่ชื่อและจำนวนเงิน');S.fixed.push({n:v('fn'),a:n,paid:{}});drop('fn','fa')}
+ else if(a==='paid'){const f=S.fixed[i],n=v('fp')?sat(v('fp')):f.a;if(n===null)return bad('ยอดจ่ายจริงไม่ถูกต้อง');f.paid[cycle(now()).s]=n;drop('fp')}
+ else if(a==='delfix'){if(!twice('f'+i))return;S.fixed.splice(i,1)}
+ else if(a==='addinc'){const n=sat(v('ea'));if(!n)return bad('ใส่จำนวนเงินมากกว่า 0');S.extra.push({a:n,d:now()});drop('ea')}
+ else if(a==='delinc'){if(!twice('i'+i))return;S.extra.splice(i,1)}
+ else if(a==='mon'){month+=+i;sel=null}
+ else if(a==='day')sel=i;
+ else if(a==='exp'){$('io').value=JSON.stringify(S);$('io').select();navigator.clipboard?.writeText($('io').value).catch(()=>{});return}
+ else if(a==='imp'){let d;try{d=valid(JSON.parse(v('io')))}catch(e){return bad('ข้อมูลสำรองไม่ถูกต้อง')}if(!twice('imp'))return;S=d;stored=true;draft={};keep()}
+ persist();render();if(['tab','add','edit','back'].includes(a))scrollTo(0,0);if(tab==='add')$('a').focus()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='home')render()});
+render();
+</script></body></html>
